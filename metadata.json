@@ -1,0 +1,6 @@
+{
+  "name": "FieldRoute Navigation Design",
+  "description": "Simulated field service app navigation design featuring job list, detail, and completion routes, an interactive navigation map, validation evidence runner, and reproducible documentation built from practice-data.csv.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

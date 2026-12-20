@@ -1,0 +1,38 @@
+{
+  "project": "FieldRoute Simulated Field Service Navigation Design",
+  "sourceInput": "practice-data.csv (24 synthetic records, 5 fields: job_id, service, slot, status, technician)",
+  "coreRoutes": [
+    {
+      "id": "jobs-list",
+      "path": "/jobs",
+      "queryParams": ["status", "technician", "service", "slot", "q"],
+      "guards": ["Always accessible (root / redirects to /jobs)"],
+      "exits": ["/jobs/:job_id", "/jobs/:job_id/complete", "Empty Filter State (0 matches)"]
+    },
+    {
+      "id": "job-detail",
+      "path": "/jobs/:job_id",
+      "params": ["job_id"],
+      "guards": ["G-01: non-empty job_id", "G-01b: record exists in working copy"],
+      "exits": ["/jobs/:job_id/complete", "/jobs (preserves filters)", "Not Found / Missing ID View", "Guard Blocked View"]
+    },
+    {
+      "id": "job-complete",
+      "path": "/jobs/:job_id/complete",
+      "params": ["job_id"],
+      "guards": [
+        "G-01: job_id exists",
+        "G-02: status !== closed",
+        "G-03: required fields non-empty",
+        "G-04: pending status requires explicit acknowledgement"
+      ],
+      "exits": ["/jobs/:job_id/complete#confirmed", "/jobs/:job_id", "Guard Blocked View"]
+    }
+  ],
+  "stateTransitions": [
+    { "from": "open", "to": "closed", "allowed": true, "rule": "G-02 / G-03" },
+    { "from": "pending", "to": "closed", "allowed": true, "rule": "G-04 (ack required)" },
+    { "from": "closed", "to": "closed", "allowed": false, "rule": "G-02" },
+    { "from": "(missing)", "to": "closed", "allowed": false, "rule": "G-03" }
+  ]
+}

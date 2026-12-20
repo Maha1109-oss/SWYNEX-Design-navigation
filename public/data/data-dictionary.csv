@@ -1,0 +1,6 @@
+field,example,meaning_or_unit
+job_id,JOB-0001,"Synthetic identifier (visible prefix in source image: 'Synthetic id')"
+service,Installation,"Service; fictional practice field (visible prefix: 'Service; fict'; values observed: Installation, Repair, Consultation)"
+slot,14:00,"Slot; fictional practice field (visible prefix: 'Slot; fiction'; 24-hour clock string, unpadded hour e.g. 9:00, 10:30, 14:00)"
+status,open,"Status; fictional practice field (visible prefix: 'Status; ficti'; values observed: open, pending, closed)"
+technician,Tech-A,"Technician; fictional practice field (visible prefix: 'Technician;'; anonymized IDs: Tech-A, Tech-B, Tech-C)"
